@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-[#070a0e] text-zinc-200 font-sans antialiased;
+    background-image: radial-gradient(
+        circle at 12% -10%,
+        rgba(0, 255, 136, 0.06),
+        transparent 40%
+      ),
+      radial-gradient(circle at 90% 0%, rgba(124, 92, 255, 0.07), transparent 45%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-panel-2/80 border border-line rounded-xl backdrop-blur-sm;
+  }
+  .num {
+    @apply font-mono tabular-nums;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+}
+
+/* Scrollbar estilo terminal */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0e13;
+}
+::-webkit-scrollbar-thumb {
+  background: #232b38;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f3a4b;
+}
+
+/* Recharts: remove o foco/outline padrão */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
